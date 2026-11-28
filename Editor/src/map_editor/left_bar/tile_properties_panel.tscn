@@ -1,8 +1,146 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://src/map_editor/sidebar_panel.tscn" id="1_base"]
+[ext_resource type="Script" path="res://src/map_editor/left_bar/tile_properties_panel.gd" id="2_script"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_event"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_fight"]
 
 [node name="TilePropertiesPanel" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
 
 [node name="Title" parent="VBox" index="0"]
 text = "Tile Properties"
+
+[node name="Scroll" type="ScrollContainer" parent="VBox/Body" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Sections" type="VBoxContainer" parent="VBox/Body/Scroll" index="0"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MovementLabel" type="Label" parent="VBox/Body/Scroll/Sections"]
+layout_mode = 2
+text = "Movement"
+
+[node name="NoWalk" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No Walk"
+
+[node name="NoCanoe" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No Canoe"
+
+[node name="NoShip" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No Ship"
+
+[node name="NoAirship" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No Airship Landing"
+
+[node name="TerrainLabel" type="Label" parent="VBox/Body/Scroll/Sections"]
+layout_mode = 2
+text = "Terrain"
+
+[node name="Forest" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Forest"
+
+[node name="Dock" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dock"
+
+[node name="EventLabel" type="Label" parent="VBox/Body/Scroll/Sections"]
+layout_mode = 2
+text = "Event"
+
+[node name="EventNone" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_event")
+text = "None"
+
+[node name="EventChime" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_event")
+text = "Chime"
+
+[node name="EventCaravan" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_event")
+text = "Caravan"
+
+[node name="EventAirship" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_event")
+text = "Airship"
+
+[node name="FightLabel" type="Label" parent="VBox/Body/Scroll/Sections"]
+layout_mode = 2
+text = "Fight"
+
+[node name="FightNone" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_fight")
+text = "None"
+
+[node name="FightLand" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_fight")
+text = "Land"
+
+[node name="FightRiver" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_fight")
+text = "River"
+
+[node name="FightOcean" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+button_group = SubResource("ButtonGroup_fight")
+text = "Ocean"
+
+[node name="TeleportLabel" type="Label" parent="VBox/Body/Scroll/Sections"]
+layout_mode = 2
+text = "Teleport"
+
+[node name="Teleport" type="CheckBox" parent="VBox/Body/Scroll/Sections"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Teleport"
+
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/NoWalk" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/NoCanoe" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/NoShip" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/NoAirship" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/Forest" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/Dock" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/EventNone" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/EventChime" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/EventCaravan" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/EventAirship" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/FightNone" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/FightLand" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/FightRiver" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/FightOcean" to="." method="_on_edited"]
+[connection signal="pressed" from="VBox/Body/Scroll/Sections/Teleport" to="." method="_on_edited"]

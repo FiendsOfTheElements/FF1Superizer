@@ -24,3 +24,6 @@ layout_mode = 2
 [node name="TilePropertiesPanel" parent="PanelSplit" instance=ExtResource("3_props")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[connection signal="tile_selected" from="PanelSplit/PalettePanel" to="." method="_on_palette_tile_selected"]
+[connection signal="word_changed" from="PanelSplit/TilePropertiesPanel" to="." method="_on_properties_word_changed"]

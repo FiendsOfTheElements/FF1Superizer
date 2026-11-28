@@ -26,3 +26,5 @@ texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("3_grid")
+
+[connection signal="tile_selected" from="VBox/Body/Scroll/PaletteGrid" to="." method="_on_grid_tile_selected"]
