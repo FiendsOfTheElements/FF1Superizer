@@ -41,3 +41,39 @@ func test_decode_reads_little_endian_words() -> void:
 	for i in words.size():
 		bytes.encode_u16(i * TileProperties.WORD_BYTES, words[i])
 	assert_eq(TileProperties.decode(bytes), words)
+
+
+func test_with_flag_toggles_only_that_flag() -> void:
+	var base := TileProperties.Fight.LAND | TileProperties.Event.CHIME
+	for flag: int in TileProperties.Flag.values():
+		var on := TileProperties.with_flag(base, flag, true)
+		assert_true(TileProperties.has_flag(on, flag))
+		assert_eq(on & ~flag, base)
+		assert_eq(TileProperties.with_flag(on, flag, false), base)
+
+
+func test_with_event_preserves_other_bits() -> void:
+	var base := TileProperties.Fight.RIVER | TileProperties.Flag.DOCK
+	for event: int in TileProperties.Event.values():
+		var word := TileProperties.with_event(base | TileProperties.Event.AIRSHIP, event)
+		assert_eq(TileProperties.event(word), event)
+		assert_eq(word & ~TileProperties.EVENT_MASK, base)
+
+
+func test_with_fight_replaces_domain_and_can_clear() -> void:
+	for fight: int in TileProperties.Fight.values():
+		var word := TileProperties.with_fight(TileProperties.Fight.OCEAN | TileProperties.Flag.FOREST, fight, true)
+		assert_eq(TileProperties.fight(word), fight)
+		assert_true(TileProperties.has_flag(word, TileProperties.Flag.FOREST))
+		var cleared := TileProperties.with_fight(word, fight, false)
+		assert_false(TileProperties.is_fight(cleared))
+		assert_true(TileProperties.has_flag(cleared, TileProperties.Flag.FOREST))
+
+
+func test_teleport_zeroes_high_byte_and_blocks_fight() -> void:
+	var word := TileProperties.with_teleport(TileProperties.Fight.OCEAN | TileProperties.Flag.DOCK, true)
+	assert_true(TileProperties.is_teleport(word))
+	assert_eq(word & TileProperties.FIGHT_MASK, TileProperties.TELEPORT_BIT)
+	assert_true(TileProperties.has_flag(word, TileProperties.Flag.DOCK))
+	assert_eq(TileProperties.with_fight(word, TileProperties.Fight.LAND, true), word)
+	assert_eq(TileProperties.with_teleport(word, false), TileProperties.Flag.DOCK)

@@ -48,6 +48,27 @@ static func teleport_index(word: int) -> int:
 	return (word >> TELEPORT_INDEX_SHIFT) & TELEPORT_INDEX_MASK
 
 
+static func with_flag(word: int, flag: Flag, enabled: bool) -> int:
+	return (word | flag) if enabled else (word & ~flag)
+
+
+static func with_event(word: int, new_event: Event) -> int:
+	return (word & ~EVENT_MASK) | new_event
+
+
+static func with_fight(word: int, new_fight: Fight, enabled: bool) -> int:
+	if is_teleport(word):
+		return word
+	word &= ~FIGHT_MASK
+	return (word | new_fight) if enabled else word
+
+
+static func with_teleport(word: int, enabled: bool) -> int:
+	if enabled:
+		return (word & ~FIGHT_MASK) | TELEPORT_BIT
+	return word & ~(TELEPORT_BIT | FIGHT_MASK)
+
+
 static func decode(bytes: PackedByteArray) -> PackedInt32Array:
 	var words := PackedInt32Array()
 	for offset in range(0, bytes.size() - 1, WORD_BYTES):

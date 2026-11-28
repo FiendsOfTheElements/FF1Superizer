@@ -32,6 +32,7 @@ func _on_project_dir_selected(assets_dir: String) -> void:
 	var map_image := OverworldTileset.render_map(project.overworld_map, atlas)
 	_status_bar.show_project(assets_dir)
 	_left_bar.show_atlas(ImageTexture.create_from_image(atlas))
+	_left_bar.show_tile_properties(0, project.overworld_tileset.properties[0])
 	_map_canvas.set_map_image(map_image)
 	_right_bar.set_map_image(map_image)
 	_map_canvas.fit_map(0.0)
@@ -39,3 +40,13 @@ func _on_project_dir_selected(assets_dir: String) -> void:
 
 func _on_view_changed(_footprint: PackedVector2Array, _wraps: bool, zoom: float) -> void:
 	_status_bar.show_zoom(zoom)
+
+
+func _on_tile_selected(tile: int) -> void:
+	if project:
+		_left_bar.show_tile_properties(tile, project.overworld_tileset.properties[tile])
+
+
+func _on_tile_properties_changed(tile: int, word: int) -> void:
+	project.overworld_tileset.properties[tile] = word
+	_status_bar.show_dirty()
