@@ -37,6 +37,7 @@
 .import GetJoypadInputs
 
 .import LoadTitleScreenAndWaitForInput
+.import DoFileSelect
 .import DoCharacterSelect
 
 .import LoadOverworld
@@ -73,7 +74,7 @@
 
 	jsr InitializeOam
 	jsr CopyOamMirrorToOAM
-	jsr DoCharacterSelect
+	jsr DoFileSelect
 
 	jsr InitializeOam
 	jsr LoadOverworld
@@ -119,6 +120,11 @@
 .endproc
 
 .proc   NMIHandler
+	pha
+	phx
+	phy
+	phd
+	phb
 	php
 	XY16
 	A8
@@ -138,6 +144,11 @@
 	jsr CopyBG3TileMapBufferToVRAM
 :
 	plp
+	plb
+	pld
+	ply
+	plx
+	pla
 	rti
 .endproc
 
